@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    " E ",
+    "   "
+  ],
+  "key": {
+    "R": "minecraft:fishing_rod",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "minecraft:knowledge_book",
+    "count": 1
+  }
+}

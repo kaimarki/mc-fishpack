@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cod",
+          "weight": 3,
+          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 3}}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:salmon",
+          "weight": 2,
+          "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]
+        },
+        {"type": "minecraft:item", "name": "minecraft:tropical_fish", "weight": 1},
+        {"type": "minecraft:loot_table", "value": "minecraft:gameplay/fishing/fish",    "weight": 2},
+        {"type": "minecraft:loot_table", "value": "minecraft:gameplay/fishing/treasure", "weight": 3}
+      ]
+    }
+  ]
+}

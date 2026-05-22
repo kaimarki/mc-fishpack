@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "catch": {
+      "trigger": "minecraft:fishing_rod_hooked"
+    }
+  },
+  "rewards": {
+    "function": "fishpack:fishing/on_catch"
+  }
+}

@@ -1,0 +1,13 @@
+# Runs AS the fisherman villager entity, AT its position
+scoreboard players add @s fishpack.fm_tick 1
+
+# Safety: if level was never initialised, default to 1
+execute if score @s fishpack.fm_level matches 0 run scoreboard players set @s fishpack.fm_level 1
+
+# Catch intervals: Lv1=1200t (60s), Lv2=800t (40s), Lv3=400t (20s)
+execute if score @s fishpack.fm_level matches 1 if score @s fishpack.fm_tick matches 1200.. run function fishpack:fisherman/catch_fish
+execute if score @s fishpack.fm_level matches 2 if score @s fishpack.fm_tick matches 800.. run function fishpack:fisherman/catch_fish
+execute if score @s fishpack.fm_level matches 3 if score @s fishpack.fm_tick matches 400.. run function fishpack:fisherman/catch_fish
+
+# Check for nearby items (upgrades or dismiss)
+execute if entity @e[type=minecraft:item,distance=..2] run function fishpack:fisherman/try_upgrade
