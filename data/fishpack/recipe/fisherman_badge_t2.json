@@ -10,7 +10,14 @@
     "C": "minecraft:cod"
   },
   "result": {
-    "id": "minecraft:heart_of_the_sea",
-    "count": 1
+    "id": "minecraft:paper",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {"fishpack": "badge_t2"},
+      "minecraft:item_model": "minecraft:heart_of_the_sea",
+      "minecraft:item_name": {"text": "Fisherman's Promotion I", "color": "green"},
+      "minecraft:lore": [{"text": "Drop near a Lv.1 Fisherman to promote him", "color": "gray", "italic": false}],
+      "minecraft:enchantment_glint_override": true
+    }
   }
 }

@@ -2,15 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " R ",
-    " E ",
-    "   "
+    " E "
   ],
   "key": {
     "R": "minecraft:fishing_rod",
     "E": "minecraft:emerald"
   },
   "result": {
-    "id": "minecraft:knowledge_book",
-    "count": 1
+    "id": "minecraft:paper",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {"fishpack": "contract"},
+      "minecraft:item_model": "minecraft:knowledge_book",
+      "minecraft:item_name": {"text": "Fisherman's Contract", "color": "gold"},
+      "minecraft:lore": [{"text": "Drop on top of a chest or barrel to hire a Fisherman", "color": "gray", "italic": false}]
+    }
   }
 }

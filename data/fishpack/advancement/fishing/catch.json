@@ -1,7 +1,10 @@
 {
   "criteria": {
     "catch": {
-      "trigger": "minecraft:fishing_rod_hooked"
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {"count": {"min": 1}}
+      }
     }
   },
   "rewards": {

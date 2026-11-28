@@ -1,8 +1,11 @@
 # Runs AS the fisherman villager entity, AT its position
+# Container broken? Leave and refund the contract.
+execute unless block ~ ~-2 ~ #fishpack:containers run return run function fishpack:fisherman/chest_lost
+
 scoreboard players add @s fishpack.fm_tick 1
 
 # Safety: if level was never initialised, default to 1
-execute if score @s fishpack.fm_level matches 0 run scoreboard players set @s fishpack.fm_level 1
+execute unless score @s fishpack.fm_level matches 1.. run scoreboard players set @s fishpack.fm_level 1
 
 # Catch intervals: Lv1=1200t (60s), Lv2=800t (40s), Lv3=400t (20s)
 execute if score @s fishpack.fm_level matches 1 if score @s fishpack.fm_tick matches 1200.. run function fishpack:fisherman/catch_fish
