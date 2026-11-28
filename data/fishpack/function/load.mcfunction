@@ -18,6 +18,9 @@ scoreboard objectives add fishpack.rec_puffer dummy
 scoreboard objectives add fishpack.hold_puffer dummy
 scoreboard objectives add fishpack.records trigger
 scoreboard objectives add fishpack.cstate dummy
+scoreboard objectives add fishpack.wins_1 dummy
+scoreboard objectives add fishpack.wins_2 dummy
+scoreboard objectives add fishpack.wins_3 dummy
 scoreboard objectives add fishpack.contest dummy {"text":"Fishing Contest","color":"gold","bold":true}
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
 

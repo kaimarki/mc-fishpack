@@ -38,9 +38,14 @@ execute as @a[tag=fishpack.place1] at @s run function fishpack:trophy/firework_b
 execute as @a[tag=fishpack.place1] run loot give @s loot fishpack:contest/first
 execute as @a[tag=fishpack.place2] run loot give @s loot fishpack:contest/second
 execute as @a[tag=fishpack.place3] run loot give @s loot fishpack:contest/third
-execute as @a[tag=fishpack.place1] run tellraw @s {"text":"  You won! Your prize is in your inventory.","color":"gold"}
-execute as @a[tag=fishpack.place2] run tellraw @s {"text":"  2nd place! Your prize is in your inventory.","color":"white"}
-execute as @a[tag=fishpack.place3] run tellraw @s {"text":"  3rd place! Your prize is in your inventory.","color":"#cd7f32"}
+
+# Lifetime placings (kept forever, shown in /trigger fishpack.records)
+scoreboard players add @a[tag=fishpack.place1] fishpack.wins_1 1
+scoreboard players add @a[tag=fishpack.place2] fishpack.wins_2 1
+scoreboard players add @a[tag=fishpack.place3] fishpack.wins_3 1
+execute as @a[tag=fishpack.place1] run tellraw @s ["",{"text":"  You won! Your prize is in your inventory. Contest wins: ","color":"gold"},{"score":{"name":"@s","objective":"fishpack.wins_1"},"color":"yellow","bold":true}]
+execute as @a[tag=fishpack.place2] run tellraw @s ["",{"text":"  2nd place! Your prize is in your inventory. Times 2nd: ","color":"white"},{"score":{"name":"@s","objective":"fishpack.wins_2"},"color":"white","bold":true}]
+execute as @a[tag=fishpack.place3] run tellraw @s ["",{"text":"  3rd place! Your prize is in your inventory. Times 3rd: ","color":"#cd7f32"},{"score":{"name":"@s","objective":"fishpack.wins_3"},"color":"#cd7f32","bold":true}]
 tag @a remove fishpack.place1
 tag @a remove fishpack.place2
 tag @a remove fishpack.place3
