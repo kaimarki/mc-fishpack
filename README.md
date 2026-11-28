@@ -147,14 +147,15 @@ Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `1
 
 | Level | Chance per catch | Ore |
 |---|---|---|
-| I | 15% | Raw copper, raw iron |
-| II | 25% | + raw gold |
-| III | 35% | More of each, and rarely a raw iron or raw gold block |
+| I | 30% | Raw copper, raw iron |
+| II | 50% | + raw gold |
+| III | 70% | More of each, and rarely a raw iron or raw gold block |
 
 The ore comes in addition to the normal catch. How to get it:
 
-- It is a **treasure enchantment** (like Mending): from enchanted books in loot chests, fishing treasure and librarian villagers, but not from the enchanting table. Put it on a rod with an anvil.
-- From **Fishing Level 60**, every catch has a **1% chance** of a Prospector book (I 60%, II 30%, III 10%).
+- From **Fishing Level 60**, every catch has a **1% chance** of a Prospector book: level I (67%) or II (33%). **Prospector III** only comes this way while you fish with the **Elder Rod** (I 50%, II 30%, III 20%).
+- It is also a rare **treasure enchantment** (like Mending): enchanted books in loot chests and vanilla fishing treasure can have it at any level, III included. It is not in the enchanting table and librarians don't sell it.
+- Put the book on a rod with an anvil.
 
 ### Elder Rod (level 90 reward)
 

@@ -7,7 +7,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 6,
+          "weight": 2,
           "modifier": [
             {
               "type": "minecraft:set_components",
@@ -22,28 +22,13 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
-          "weight": 3,
-          "modifier": [
-            {
-              "type": "minecraft:set_components",
-              "components": {
-                "minecraft:stored_enchantments": {
-                  "fishpack:prospector": 2
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:enchanted_book",
           "weight": 1,
           "modifier": [
             {
               "type": "minecraft:set_components",
               "components": {
                 "minecraft:stored_enchantments": {
-                  "fishpack:prospector": 3
+                  "fishpack:prospector": 2
                 }
               }
             }
