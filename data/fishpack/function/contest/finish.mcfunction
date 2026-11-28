@@ -50,5 +50,5 @@ tag @a remove fishpack.place1
 tag @a remove fishpack.place2
 tag @a remove fishpack.place3
 
-# Keep the final scoreboard on the sidebar for 15 seconds
-scoreboard players set #cleanup fishpack.cstate 300
+# Sidebar: this round's points for 15 s, then the all-time Hall of Fame (contest wins) for 15 s
+scoreboard players set #cleanup fishpack.cstate 600

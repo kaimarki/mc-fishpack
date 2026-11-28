@@ -163,6 +163,8 @@ An admin starts a timed contest for everyone online:
 - Only fish you catch yourself count (not the Fisherman's).
 - At the end the top 3 are announced; players who tie share the place. Prizes go straight into the inventory (1st: diamonds and XP bottles; 2nd: emeralds and diamonds; 3rd: gold and emeralds). The prizes are loot tables in `data/fishpack/loot_table/contest/`, easy to change.
 - Only players online at the end are ranked.
+- After the results, the sidebar shows the round's points for 15 seconds and then the **Hall of Fame** (all-time contest wins, offline players included) for 15 seconds. Admins can show the Hall of Fame any time with `/function fishpack:contest/hall_of_fame`.
+- `/trigger fishpack.top` (no op needed) shows a ranking of the players online: contest wins (ties go to more 2nd, then 3rd places) and everyone's biggest trophy fish. Commands can only see online players, so offline players are only in the Hall of Fame.
 - Every player's 1st, 2nd and 3rd places are counted permanently (`fishpack.wins_1`, `fishpack.wins_2`, `fishpack.wins_3`) and shown in `/trigger fishpack.records`.
 
 ### Fair catches

@@ -10,6 +10,8 @@ execute if score #cleanup fishpack.cstate matches 1.. run function fishpack:cont
 
 # /trigger fishpack.records
 execute as @a[scores={fishpack.records=1..}] run function fishpack:trophy/show_records
+# /trigger fishpack.top
+execute as @a[scores={fishpack.top=1..}] run function fishpack:top/show
 
 # Every 10 ticks: level and XP on the action bar for players holding a fishing rod
 scoreboard players add #hud fishpack.tmp 1
