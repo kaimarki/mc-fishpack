@@ -1,5 +1,6 @@
 # Runs AS + AT the player who caught the trophy. #w fishpack.tmp holds the weight in grams.
 scoreboard players add @s fishpack.catch_bonus 20
+scoreboard players add #pts fishpack.tmp 5
 $tellraw @s ["",{text:"[FishPack] ",color:"aqua"},{text:"Trophy catch! ",color:"gold",bold:true},{text:"$(name), $(kg).$(dec) kg",color:"yellow"},{text:"  (+20 XP)",color:"gold"}]
 playsound minecraft:block.note_block.bell player @s ~ ~ ~ 1 1.5
 

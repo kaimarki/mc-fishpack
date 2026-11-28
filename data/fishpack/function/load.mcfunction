@@ -17,6 +17,8 @@ scoreboard objectives add fishpack.hold_tropical dummy
 scoreboard objectives add fishpack.rec_puffer dummy
 scoreboard objectives add fishpack.hold_puffer dummy
 scoreboard objectives add fishpack.records trigger
+scoreboard objectives add fishpack.cstate dummy
+scoreboard objectives add fishpack.contest dummy {"text":"\ud83c\udfa3 Fishing Contest","color":"gold","bold":true}
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
 
 scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","color":"aqua"}
@@ -37,6 +39,9 @@ scoreboard objectives setdisplay list fishpack.tab
 scoreboard players set #50 fishpack.const 50
 scoreboard players set #100 fishpack.const 100
 scoreboard players set #1000 fishpack.const 1000
+scoreboard players set #20 fishpack.const 20
+scoreboard players set #60 fishpack.const 60
+scoreboard players set #1200 fishpack.const 1200
 
 # Trophy fish chance in % (admin setting, kept across reloads). Default 4.
 execute unless score #trophy_chance fishpack.const matches 0.. run scoreboard players set #trophy_chance fishpack.const 4
