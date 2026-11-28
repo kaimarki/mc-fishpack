@@ -1,6 +1,10 @@
 # Initialise any player that joined without being set up
 execute as @a[tag=!fishpack.init] run function fishpack:fishing/init_player
 
+# Every 10 ticks: level and XP on the action bar for players holding a fishing rod
+scoreboard players add #hud fishpack.tmp 1
+execute if score #hud fishpack.tmp matches 10.. run function fishpack:fishing/hud
+
 # Re-apply the Luck modifier whenever a rod is cast/reeled (covers respawn, admin level edits)
 execute as @a[scores={fishpack.rod_use=1..}] run function fishpack:fishing/on_rod_use
 

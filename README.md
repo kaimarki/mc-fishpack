@@ -22,6 +22,11 @@ Every fish caught gives you XP and shows a message in chat:
 [FishPack] Fish caught! +27 XP  |  Level 12  (340/650 XP)
 ```
 
+### Seeing your level
+
+- **Tab (player list):** everyone's fishing level is shown next to their name.
+- **Action bar:** while you hold a fishing rod (main hand or off hand), your level and XP progress are shown above the hotbar, e.g. `Fishing Lv 26 · 76/1350 XP`.
+
 ### XP per catch
 
 ```
@@ -196,3 +201,4 @@ Remove all loaded Fishermen without refunds:
 - Does **not** change vanilla fisherman villager profession or trades.
 - Safe to add to an existing world.
 - Compatible with other datapacks that do not override `#minecraft:load` or `#minecraft:tick`.
+- Uses the player list (Tab) score slot. If another pack also uses it, whichever loads last wins; restore FishPack with `/scoreboard objectives setdisplay list fishpack.level`.

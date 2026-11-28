@@ -9,6 +9,10 @@ scoreboard objectives add fishpack.const dummy
 scoreboard objectives add fishpack.tmp dummy
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
 
+# Show the fishing level in the player list (Tab)
+scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","color":"aqua"}
+scoreboard objectives setdisplay list fishpack.level
+
 # Maths constant: XP needed = (level+1)*50
 scoreboard players set #50 fishpack.const 50
 
