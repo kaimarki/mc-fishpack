@@ -79,7 +79,7 @@ Luck also slightly improves other loot (e.g. chest loot), same as vanilla Luck.
 
 ### Fisherman's Contract
 
-Used to hire a Fisherman. **Drop it on top of a chest, trapped chest or barrel** to spawn him above it.
+Used to hire a Fisherman. **Drop it on top of a chest, trapped chest or barrel** to spawn him standing on top of it.
 
 ```
 [ ]  [Fishing Rod]  [ ]
@@ -129,7 +129,7 @@ The Fisherman is a stationary, invulnerable villager that automatically deposits
 
 1. Craft a **Fisherman's Contract** (see recipe above).
 2. Stand near a chest and **drop the item** (default: `Q`) so it lands on top of the chest. Only one contract from a stack is used.
-3. The Fisherman spawns 2 blocks above the chest and works with the container directly below him.
+3. The Fisherman stands on top of the chest (in the fisherman outfit) and works with the container directly below him. He does not trade.
 
 ### Upgrading
 

@@ -1,6 +1,12 @@
 # Runs AS the fisherman villager entity, AT its position
+# Older versions spawned him 2 blocks above the container without the fisherman outfit: move him down once.
+execute if block ~ ~-2 ~ #fishpack:containers unless block ~ ~-1 ~ #fishpack:containers run return run function fishpack:fisherman/migrate
+
+# No trading: wipe trades the game generates when the villager is reloaded
+execute if data entity @s Offers.Recipes[0] run data modify entity @s Offers.Recipes set value []
+
 # Container broken? Leave and refund the contract.
-execute unless block ~ ~-2 ~ #fishpack:containers run return run function fishpack:fisherman/chest_lost
+execute unless block ~ ~-1 ~ #fishpack:containers run return run function fishpack:fisherman/chest_lost
 
 scoreboard players add @s fishpack.fm_tick 1
 
