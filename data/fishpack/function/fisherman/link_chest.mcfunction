@@ -10,7 +10,7 @@ execute as @e[type=minecraft:villager,tag=fishpack.new_fm] run scoreboard player
 tag @e[type=minecraft:villager,tag=fishpack.new_fm] remove fishpack.new_fm
 
 # Consume ONE contract from the dropped stack
-item modify entity @s contents {function:"minecraft:set_count",count:-1,add:true}
+item modify entity @s contents {type:"minecraft:set_count",count:-1,add:true}
 
 tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"A Fisherman has been linked to this container! He catches every 60 s. Drop a Fire Charge on him to dismiss.","color":"green"}]
 playsound minecraft:entity.villager.ambient neutral @a[distance=..24] ~ ~ ~ 1 1
