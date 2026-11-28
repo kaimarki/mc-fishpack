@@ -1,7 +1,5 @@
 # Runs AS the fisherman villager
-# Consume the badge (Echo Shard)
-execute as @e[type=minecraft:item,distance=..2,limit=1,nbt={Item:{id:"minecraft:echo_shard"}}] run kill @s
-
+tag @s remove fishpack.this
 scoreboard players set @s fishpack.fm_level 3
 scoreboard players set @s fishpack.fm_tick 0
 data modify entity @s CustomName set value {text:"Fisherman [Lv.3]",color:"aqua",bold:1b}

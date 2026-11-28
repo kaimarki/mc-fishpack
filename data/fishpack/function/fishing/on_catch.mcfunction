@@ -12,8 +12,5 @@ scoreboard players operation @s fishpack.xp += @s fishpack.catch_xp
 # Feedback
 function fishpack:fishing/show_catch_message
 
-# Refresh Luck effect based on level
-function fishpack:fishing/apply_luck
-
-# Check for level-up (skip if already max)
+# Check for level-up (skip if already max). level_up refreshes the Luck modifier.
 execute unless score @s fishpack.level matches 99 run function fishpack:fishing/check_level_up

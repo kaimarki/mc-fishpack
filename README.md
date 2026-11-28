@@ -10,7 +10,7 @@ A Minecraft Java Edition datapack that adds a fishing XP system and an automated
 2. Run `/reload` in-game (or start the server).
 3. A confirmation message appears in chat when the pack is active.
 
-**Pack format:** `71` (adjust in `pack.mcmeta` if your version requires a different number).
+**Requires:** Minecraft Java 1.21.5+ (pack format `71`). Declared compatible up to format `81` (1.21.8); bump `max_inclusive` in `pack.mcmeta` after testing on newer versions.
 
 ---
 
@@ -56,20 +56,22 @@ XP needed for level N -> N+1  =  (N + 1) * 50
 
 **Maximum level: 99**
 
-### Treasure odds (Luck effect)
+### Treasure odds (Luck)
 
-Higher fishing levels passively apply the Luck status effect while you fish, which increases treasure probability in the vanilla fishing loot table.
+Higher fishing levels give you a permanent **Luck attribute bonus**. It is re-applied every time you cast, so it already counts for the catch that levels you up next, and it survives death.
 
-| Fishing Level | Luck Amplifier | Approx. Treasure Chance |
+Each point of luck changes the vanilla fishing weights: junk −2, treasure +2, fish −1. Treasure only drops in open water.
+
+| Fishing Level | Luck | Treasure Chance (open water) |
 |---|---|---|
-| 0 | None | ~10% (vanilla) |
-| 1 - 9 | I | ~11% |
-| 10 - 24 | III | ~13% |
-| 25 - 49 | V | ~15%, no junk |
-| 50 - 74 | VIII | ~18% |
-| 75 - 99 | XII | ~21% |
+| 0 | 0 | ~5% (vanilla) |
+| 1 - 9 | +1 | ~7% |
+| 10 - 24 | +3 | ~11% |
+| 25 - 49 | +5 | ~16%, no junk |
+| 50 - 74 | +8 | ~21% |
+| 75 - 99 | +12 | ~28% |
 
-The effect is refreshed every time you catch something and lasts 30 seconds.
+Luck also slightly improves other loot (e.g. chest loot), same as vanilla Luck.
 
 ---
 
@@ -77,7 +79,7 @@ The effect is refreshed every time you catch something and lasts 30 seconds.
 
 ### Fisherman's Contract
 
-Used to hire a Fisherman. **Drop it on top of a chest** to spawn and link him to that chest.
+Used to hire a Fisherman. **Drop it on top of a chest, trapped chest or barrel** to spawn him above it.
 
 ```
 [ ]  [Fishing Rod]  [ ]
@@ -85,7 +87,7 @@ Used to hire a Fisherman. **Drop it on top of a chest** to spawn and link him to
 [ ]  [ ]            [ ]
 ```
 
-**Result:** 1x Fisherman's Contract (Knowledge Book)
+**Result:** 1x Fisherman's Contract (custom item, looks like a knowledge book)
 
 ---
 
@@ -100,7 +102,7 @@ Upgrades the Fisherman from Level 1 to Level 2.
 [Emerald]  [Emerald]  [Emerald]
 ```
 
-**Result:** 1x Heart of the Sea
+**Result:** 1x Fisherman's Promotion I (custom item, looks like a Heart of the Sea; a real Heart of the Sea does nothing)
 
 ---
 
@@ -115,7 +117,7 @@ Upgrades the Fisherman from Level 2 to Level 3 (maximum).
 [Diamond]  [Diamond]  [Diamond]
 ```
 
-**Result:** 1x Echo Shard
+**Result:** 1x Fisherman's Promotion II (custom item, looks like an Echo Shard)
 
 ---
 
@@ -126,32 +128,35 @@ The Fisherman is a stationary, invulnerable villager that automatically deposits
 ### Summoning
 
 1. Craft a **Fisherman's Contract** (see recipe above).
-2. Stand near a chest and **drop the item** (default: `Q`) so it lands on top of the chest.
-3. The Fisherman spawns 2 blocks above the chest and is linked to it automatically.
+2. Stand near a chest and **drop the item** (default: `Q`) so it lands on top of the chest. Only one contract from a stack is used.
+3. The Fisherman spawns 2 blocks above the chest and works with the container directly below him.
 
 ### Upgrading
 
-1. Craft the appropriate **Promotion badge** (Heart of the Sea for Lv 2, Echo Shard for Lv 3).
+1. Craft the appropriate **Promotion badge** (Promotion I for Lv 2, Promotion II for Lv 3).
 2. **Drop the badge** within 2 blocks of the Fisherman.
-3. He consumes the badge, levels up, and announces the upgrade in chat.
+3. He consumes one badge (dropping a stack only uses one), levels up, and announces the upgrade in chat.
 
 ### Dismissing
 
-Drop a **Fire Charge** within 2 blocks of the Fisherman to dismiss him. He and his chest-link are removed cleanly.
+Drop a **Fire Charge** within 2 blocks of the Fisherman to dismiss him (uses one fire charge). His contract is returned to the nearest player.
+
+If his container is broken, he leaves on his own and drops his contract.
 
 ### Catch rates
 
 | Fisherman Level | Catch interval | Items deposited into chest |
 |---|---|---|
 | 1 | Every 60 seconds | Random basic fish (cod, salmon, tropical fish) |
-| 2 | Every 40 seconds | More fish + 10% chance of a treasure item |
-| 3 | Every 20 seconds | Generous fish + ~30% chance of treasure per catch |
+| 2 | Every 40 seconds | More fish + 20% chance of a treasure item |
+| 3 | Every 20 seconds | Generous fish + ~27% chance of treasure per catch |
 
 Fish go **directly into the linked chest**. The Fisherman pauses automatically when the chest is full and resumes when space is available.
 
 ### Notes
 
-- Multiple Fishermen can be active at once, each linked to their own chest.
+- Multiple Fishermen can be active at once, one per container.
+- Double chests: he fills the half he is above.
 - The Fisherman will not trade with you.
 - He cannot be killed, pushed, or drowned.
 
@@ -165,24 +170,21 @@ scoreboard players get <player> fishpack.level
 scoreboard players get <player> fishpack.xp
 ```
 
-Set a player's fishing level manually (then re-run set_xp_needed to recalculate the threshold):
+Set a player's fishing level manually (then re-run set_xp_needed to recalculate the threshold; Luck updates on their next cast):
 ```
 scoreboard players set <player> fishpack.level <0-99>
 execute as <player> run function fishpack:fishing/set_xp_needed
 ```
 
-List all active Fisherman villagers:
+Dismiss the nearest Fisherman (contract goes to you):
 ```
-/tag @e[type=minecraft:villager] list
+/function fishpack:fisherman/dismiss_nearest
 ```
 
-Remove all Fishermen and their chest links (use when fire charge dismissal is not possible):
+Remove all loaded Fishermen without refunds:
 ```
 /kill @e[type=minecraft:villager,tag=fishpack.fisherman]
-/kill @e[type=minecraft:marker,tag=fishpack.chest_anchor]
 ```
-
-Both commands are needed — killing the villager alone leaves an orphaned marker that blocks re-linking the chest.
 
 ---
 

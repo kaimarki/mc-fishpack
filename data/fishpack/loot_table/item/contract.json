@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {"fishpack": "contract"},
+                "minecraft:item_model": "minecraft:knowledge_book",
+                "minecraft:item_name": {"text": "Fisherman's Contract", "color": "gold"},
+                "minecraft:lore": [{"text": "Drop on top of a chest or barrel to hire a Fisherman", "color": "gray", "italic": false}]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

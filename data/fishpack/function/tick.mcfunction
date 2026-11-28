@@ -1,8 +1,11 @@
 # Initialise any player that joined without being set up
 execute as @a[tag=!fishpack.init] run function fishpack:fishing/init_player
 
+# Re-apply the Luck modifier whenever a rod is cast/reeled (covers respawn, admin level edits)
+execute as @a[scores={fishpack.rod_use=1..}] run function fishpack:fishing/on_rod_use
+
 # Fisherman villager: run their automation tick
 execute as @e[type=minecraft:villager,tag=fishpack.fisherman] at @s run function fishpack:fisherman/tick
 
-# Detect Fisherman's Contract dropped on top of a chest (y-1 block is a chest)
-execute as @e[type=minecraft:item,nbt={Item:{id:"minecraft:knowledge_book"}}] at @s if block ~ ~-1 ~ minecraft:chest positioned ~ ~-1 ~ run function fishpack:fisherman/do_init_from_drop
+# Fisherman's Contract dropped on top of a container
+execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{fishpack:"contract"}] at @s if block ~ ~-0.5 ~ #fishpack:containers positioned ~ ~-0.5 ~ align xyz positioned ~0.5 ~ ~0.5 run function fishpack:fisherman/link_chest
