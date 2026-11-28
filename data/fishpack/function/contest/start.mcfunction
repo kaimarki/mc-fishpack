@@ -8,7 +8,7 @@ scoreboard players set #cleanup fishpack.cstate 0
 
 # Fresh scoreboard for this contest, shown on the sidebar
 scoreboard objectives remove fishpack.contest
-scoreboard objectives add fishpack.contest dummy {"text":"\ud83c\udfa3 Fishing Contest","color":"gold","bold":true}
+scoreboard objectives add fishpack.contest dummy {"text":"Fishing Contest","color":"gold","bold":true}
 scoreboard objectives setdisplay sidebar fishpack.contest
 scoreboard players set @a fishpack.contest 0
 
