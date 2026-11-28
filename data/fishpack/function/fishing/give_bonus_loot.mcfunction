@@ -85,5 +85,9 @@ execute if score @s fishpack.level matches 99 if score #bonus_roll fishpack.tmp 
 execute if score @s fishpack.level matches 99 store result score #elytra_roll fishpack.tmp run random value 1..200
 execute if score @s fishpack.level matches 99 if score #elytra_roll fishpack.tmp matches 1 run give @s minecraft:elytra
 
+# Level 60+: 1% chance of a Prospector book (I 60%, II 30%, III 10%)
+execute if score @s fishpack.level matches 60.. store result score #book_roll fishpack.tmp run random value 1..100
+execute if score @s fishpack.level matches 60.. if score #book_roll fishpack.tmp matches 1..1 run function fishpack:prospector/book
+
 # Multi-fish bonus applies from level 45+
 execute if score @s fishpack.level matches 45.. run function fishpack:fishing/bonus_fish
