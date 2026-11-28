@@ -20,6 +20,7 @@ execute if score @s fishpack.level matches 70 run tellraw @s ["",{"text":"  New 
 execute if score @s fishpack.level matches 75 run tellraw @s ["",{"text":"  Name colour: ","color":"white"},{"selector":"@s","color":"aqua"},{"text":" (75)","color":"aqua"}]
 execute if score @s fishpack.level matches 75 run tellraw @s ["",{"text":"  New skill: ","color":"aqua"},{"text":"Sometimes catch 4 fish at once","color":"white","italic":true}]
 execute if score @s fishpack.level matches 80 run tellraw @s ["",{"text":"  New catch unlocked: ","color":"yellow"},{"text":"Diamonds, Shulker Shells, Heart of the Sea","color":"white","italic":true}]
+execute if score @s fishpack.level matches 90 run tellraw @s ["",{"text":"  Reward: ","color":"light_purple"},{"text":"Elder Rod","color":"light_purple","bold":true,"italic":true}]
 execute if score @s fishpack.level matches 90 run tellraw @s ["",{"text":"  New catch unlocked: ","color":"yellow"},{"text":"Ancient Debris, Netherite Scrap, Wither Skeleton Skulls","color":"white","italic":true}]
 execute if score @s fishpack.level matches 99 run tellraw @s ["",{"text":"  Bonus: ","color":"aqua"},{"text":"always catch 3 fish, and a 1 in 200 chance of an ","color":"white"},{"text":"Elytra","color":"aqua","bold":true}]
 execute if score @s fishpack.level matches 99 run tellraw @s ["",{"text":"  Name colour: ","color":"white"},{"selector":"@s","color":"light_purple"},{"text":" (99)","color":"light_purple","bold":true}]
