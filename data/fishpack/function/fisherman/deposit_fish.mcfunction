@@ -1,8 +1,11 @@
-# Runs AT the container block. Returns 1 on success, 0 if full.
-execute store result score #chest_slots fishpack.tmp run data get block ~ ~ ~ Items
-execute if score #chest_slots fishpack.tmp matches 27.. run return 0
+# Runs AT the container under the Fisherman. Returns 1 if the catch was stored, 0 if there was no room.
+# #fm_level fishpack.tmp must be set by the caller.
 
-execute if score #fm_level fishpack.tmp matches 1 run loot insert ~ ~ ~ loot fishpack:fisherman/catch_t1
-execute if score #fm_level fishpack.tmp matches 2 run loot insert ~ ~ ~ loot fishpack:fisherman/catch_t2
-execute if score #fm_level fishpack.tmp matches 3 run loot insert ~ ~ ~ loot fishpack:fisherman/catch_t3
-return 1
+# 1) A free slot here, then in the other half of a double chest. One catch is a single stack, so it always fits.
+execute if function fishpack:fisherman/has_free_slot run return run function fishpack:fisherman/insert_catch
+execute if function fishpack:fisherman/partner_has_free_slot run return run function fishpack:fisherman/at_partner {fn:"fishpack:fisherman/insert_catch"}
+
+# 2) Every slot is taken: top up stacks that are not full yet. Whatever does not fit is thrown back.
+execute if function fishpack:fisherman/top_up run return 1
+execute if function fishpack:fisherman/partner_top_up run return 1
+return 0

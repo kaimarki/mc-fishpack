@@ -151,12 +151,14 @@ If his container is broken, he leaves on his own and drops his contract.
 | 2 | Every 40 seconds | More fish + 20% chance of a treasure item |
 | 3 | Every 20 seconds | Generous fish + ~27% chance of treasure per catch |
 
-Fish go **directly into the linked chest**. The Fisherman pauses automatically when the chest is full and resumes when space is available.
+Fish go **directly into the linked chest**. When every slot is taken he keeps topping up stacks that are not full yet (fish that don't fit are thrown back). When nothing fits at all, his name shows **FULL** in red; it clears as soon as there is room again.
+
+**More storage:** put a hopper under his chest and lead it into a larger storage. The hopper keeps emptying the chest, so it never fills up.
 
 ### Notes
 
 - Multiple Fishermen can be active at once, one per container.
-- Double chests: he fills the half he is above.
+- Double chests: he fills the half he is above first, then the other half (54 slots).
 - The Fisherman will not trade with you.
 - He cannot be killed, pushed, or drowned.
 
