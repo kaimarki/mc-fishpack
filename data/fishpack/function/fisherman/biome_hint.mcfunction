@@ -1,0 +1,6 @@
+# Runs AT the container when a Fisherman is hired: tell nearby players what this spot is good for
+execute if biome ~ ~ ~ #fishpack:warm_fish run return run tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"Warm waters: ","color":"gold"},{"text":"he will catch extra tropical fish and pufferfish.","color":"white"}]
+execute if biome ~ ~ ~ #fishpack:cold_fish run return run tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"Cold waters: ","color":"aqua"},{"text":"he will catch extra salmon and cod.","color":"white"}]
+execute if biome ~ ~ ~ #fishpack:ocean_fish run return run tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"Ocean: ","color":"blue"},{"text":"he will catch extra cod and the odd pufferfish.","color":"white"}]
+execute if biome ~ ~ ~ #fishpack:river_fish run return run tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"River: ","color":"dark_aqua"},{"text":"he will catch extra salmon.","color":"white"}]
+tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"No special fish here. Oceans, rivers, warm or cold waters give him extra catches.","color":"gray"}]

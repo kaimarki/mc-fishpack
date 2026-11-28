@@ -14,3 +14,5 @@ item modify entity @s contents {type:"minecraft:set_count",count:-1,add:true}
 
 tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"A Fisherman has been linked to this container! He catches every 60 s. Drop a Fire Charge on him to dismiss.","color":"green"}]
 playsound minecraft:entity.villager.ambient neutral @a[distance=..24] ~ ~ ~ 1 1
+function fishpack:fisherman/biome_hint
+execute positioned ~ ~1 ~ unless function fishpack:fisherman/has_water run tellraw @a[distance=..24] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"There is not enough water here! ","color":"red","bold":true},{"text":"He needs at least 9 water blocks within 3 blocks of the chest (at chest level or one below).","color":"white"}]

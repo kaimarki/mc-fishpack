@@ -245,6 +245,22 @@ Drop a **Fire Charge** within 2 blocks of the Fisherman to dismiss him (uses one
 
 If his container is broken, he leaves on his own and drops his contract.
 
+### Water and biomes
+
+The Fisherman needs **water**: at least 9 water blocks within 3 blocks of his chest, at chest level or one block below (a small pond is enough). Without water he doesn't catch anything and his name shows **NO WATER** in blue; it clears within a few seconds once there is water.
+
+Where he fishes matters: 40% of his catches are the local specialty.
+
+| Biome | Extra catch |
+|---|---|
+| Warm waters (jungle, warm/lukewarm ocean, mangrove swamp) | Tropical fish, pufferfish |
+| Cold waters (frozen/cold ocean, frozen river, snowy biomes) | Salmon, cod |
+| Ocean, beach | Cod, some pufferfish and salmon |
+| River | Salmon, some cod |
+| Anywhere else | Nothing extra |
+
+When you hire him, chat tells you what the spot is good for, and warns you if there isn't enough water.
+
 ### Catch rates
 
 | Fisherman Level | Catch interval | Items deposited into chest |

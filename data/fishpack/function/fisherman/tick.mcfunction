@@ -12,6 +12,7 @@ execute unless block ~ ~-1 ~ #fishpack:containers run return run function fishpa
 execute if entity @s[tag=fishpack.full] positioned ~ ~-1 ~ if function fishpack:fisherman/has_room run function fishpack:fisherman/clear_full
 
 scoreboard players add @s fishpack.fm_tick 1
+execute if entity @s[tag=fishpack.no_water] run function fishpack:fisherman/recheck_water
 
 # Safety: if level was never initialised, default to 1
 execute unless score @s fishpack.fm_level matches 1.. run scoreboard players set @s fishpack.fm_level 1
