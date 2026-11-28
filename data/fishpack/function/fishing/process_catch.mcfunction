@@ -4,6 +4,8 @@ execute unless score @s fishpack.catch_bonus matches 1.. run scoreboard players 
 
 # Elder Rod in hand? (#elder: doubles the trophy chance in trophy/roll, +5 XP below)
 function fishpack:elder_rod/check
+# Prospector level on the rod (#prosp); inspect_catch measures the water where the hook was
+function fishpack:prospector/check
 
 # Find the caught item: rejects re-caught items, sets contest points (#pts) and rolls for a trophy fish
 tag @s add fishpack.angler
@@ -34,6 +36,9 @@ execute unless score @s fishpack.level matches 99 run function fishpack:fishing/
 
 # Level 90 reward, given once (also catches up players who were already 90+)
 execute if score @s fishpack.level matches 90.. unless score @s fishpack.elder_rod matches 1.. run function fishpack:elder_rod/grant
+
+# Prospector: ore from deep ocean water (30+ blocks)
+execute if score #prosp fishpack.tmp matches 1.. run function fishpack:prospector/roll
 
 # Bonus catches from level 20 (materials, ores, ...; extra fish from 45)
 execute if score @s fishpack.level matches 20.. run function fishpack:fishing/give_bonus_loot

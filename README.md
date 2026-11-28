@@ -141,6 +141,22 @@ Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `1
 /scoreboard players set #trophy_chance fishpack.const 4
 ```
 
+### Prospector enchantment
+
+**Prospector** (I–III) is a fishing rod enchantment that lets you dredge up raw ore, but only in an **ocean** biome where the water under the hook is at least **30 blocks deep** (kelp and seagrass count as water). In practice that means deep ocean. Elsewhere it gives no ore, and chat tells you why: outside an ocean that it only works in the ocean, in a too-shallow ocean how deep the water is.
+
+| Level | Chance per catch | Ore |
+|---|---|---|
+| I | 30% | Raw copper, raw iron |
+| II | 50% | + raw gold |
+| III | 70% | More of each, and rarely a raw iron or raw gold block |
+
+The ore comes in addition to the normal catch. How to get it:
+
+- From **Fishing Level 60**, every catch has a **1% chance** of a Prospector book: level I (67%) or II (33%). **Prospector III** only comes this way while you fish with the **Elder Rod** (I 50%, II 30%, III 20%).
+- It is also a rare **treasure enchantment** (like Mending): enchanted books in loot chests and vanilla fishing treasure can have it at any level, III included. It is not in the enchanting table and librarians don't sell it.
+- Put the book on a rod with an anvil.
+
 ### Elder Rod (level 90 reward)
 
 Reaching **Fishing Level 90** gives you the **Elder Rod**, once per player (players who are already 90+ get it on their next catch). It has its own look (needs the resource pack) and:
