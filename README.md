@@ -10,7 +10,7 @@ A Minecraft Java Edition datapack that adds a fishing XP system and an automated
 2. Run `/reload` in-game (or start the server).
 3. A confirmation message appears in chat when the pack is active.
 
-**Requires:** Minecraft Java 1.21.5+ (pack format `71`). Declared compatible up to format `81` (1.21.8); bump `max_inclusive` in `pack.mcmeta` after testing on newer versions.
+**Requires:** Minecraft Java 26.3+ (data pack format `121`). Loot functions use the `"type"` key introduced in 26.x, so the pack no longer loads on 1.21.x.
 
 ---
 

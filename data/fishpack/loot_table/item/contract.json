@@ -9,7 +9,7 @@
           "name": "minecraft:paper",
           "functions": [
             {
-              "function": "minecraft:set_components",
+              "type": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {"fishpack": "contract"},
                 "minecraft:item_model": "minecraft:knowledge_book",
