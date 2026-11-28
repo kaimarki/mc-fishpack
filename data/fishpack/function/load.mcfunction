@@ -7,7 +7,19 @@ scoreboard objectives add fishpack.fm_tick dummy
 scoreboard objectives add fishpack.fm_level dummy
 scoreboard objectives add fishpack.const dummy
 scoreboard objectives add fishpack.tmp dummy
+scoreboard objectives add fishpack.catch_bonus dummy
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
+
+scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","color":"aqua"}
+
+# Level teams: the level shows after the name on the nametag and in Tab
+function fishpack:setup/create_teams
+execute as @a[tag=fishpack.init] run function fishpack:fishing/update_team
+
+# Tab: the team suffix already shows the level, so the score column is blank. The list slot still has to be
+# set, because in singleplayer the game only opens the Tab list when a list objective is displayed.
+scoreboard objectives modify fishpack.level numberformat blank
+scoreboard objectives setdisplay list fishpack.level
 
 # Maths constant: XP needed = (level+1)*50
 scoreboard players set #50 fishpack.const 50
@@ -20,5 +32,9 @@ kill @e[type=minecraft:marker,tag=fishpack.chest_anchor]
 
 # Un-stick the fishing-catch advancement so XP works again after /reload
 advancement revoke @a only fishpack:fishing/catch
+advancement revoke @a only fishpack:fishing/catch_pufferfish
+advancement revoke @a only fishpack:fishing/catch_tropical
+advancement revoke @a only fishpack:fishing/catch_rare
+tag @a remove fishpack.caught
 
 tellraw @a ["",{"text":"[FishPack] ","color":"aqua","bold":true},{"text":"Fishing Level System active! Drop a Fisherman's Contract on a chest to hire a Fisherman.","color":"white"}]

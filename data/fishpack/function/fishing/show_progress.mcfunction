@@ -1,0 +1,3 @@
+# Runs AS a player holding a fishing rod: level and XP progress on the action bar
+execute if score @s fishpack.level matches 99 run return run title @s actionbar [{"text":"Fishing Lv ","color":"aqua"},{"text":"99","color":"yellow","bold":true},{"text":"  ·  MAX LEVEL","color":"gold"}]
+title @s actionbar [{"text":"Fishing Lv ","color":"aqua"},{"score":{"name":"@s","objective":"fishpack.level"},"color":"yellow","bold":true},{"text":"  ·  ","color":"dark_gray"},{"score":{"name":"@s","objective":"fishpack.xp"},"color":"aqua"},{"text":"/","color":"dark_gray"},{"score":{"name":"@s","objective":"fishpack.xp_needed"},"color":"aqua"},{"text":" XP","color":"gray"}]

@@ -8,6 +8,9 @@ function fishpack:fishing/set_xp_needed
 # Celebrate
 function fishpack:fishing/show_level_up_message
 
+# Update nametag level and colour
+function fishpack:fishing/update_team
+
 # Refresh Luck now that level changed
 function fishpack:fishing/apply_luck
 
