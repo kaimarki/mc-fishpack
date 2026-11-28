@@ -28,6 +28,8 @@ scoreboard objectives add fishpack.show2 dummy
 scoreboard objectives add fishpack.show3 dummy
 scoreboard objectives add fishpack.rank dummy
 scoreboard objectives add fishpack.top trigger
+# 1 = this player has received their Elder Rod (level 90 reward, given once)
+scoreboard objectives add fishpack.elder_rod dummy
 # Remove 0 entries an earlier version created, so the Hall of Fame only lists real winners
 scoreboard players reset @a[scores={fishpack.wins_1=0}] fishpack.wins_1
 scoreboard players reset @a[scores={fishpack.wins_2=0}] fishpack.wins_2

@@ -9,6 +9,7 @@ A Minecraft Java Edition datapack that adds a fishing XP system and an automated
 1. Copy the `fishpack` folder into your world's `datapacks/` directory.
 2. Run `/reload` in-game (or start the server).
 3. A confirmation message appears in chat when the pack is active.
+4. For the Elder Rod texture, copy the `resourcepack` folder into `.minecraft/resourcepacks/` (rename it, for example `FishPack Resources`) and turn it on in Options > Resource Packs. On a server, zip its contents and set it as the server resource pack in `server.properties` so players get it automatically. Without it the Elder Rod still works but shows the missing-texture model.
 
 **Requires:** Minecraft Java 26.3+ (data pack format `121`). Loot functions use the `"type"` key introduced in 26.x, so the pack no longer loads on 1.21.x.
 
@@ -138,6 +139,20 @@ Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `1
 
 ```
 /scoreboard players set #trophy_chance fishpack.const 4
+```
+
+### Elder Rod (level 90 reward)
+
+Reaching **Fishing Level 90** gives you the **Elder Rod**, once per player (players who are already 90+ get it on their next catch). It has its own look (needs the resource pack) and:
+
+- Unbreakable, Lure III, Luck of the Sea III
+- **2x trophy fish chance** while you fish with it
+- **+5 XP** per catch (shown like the other bonuses: `+44+5 XP`)
+
+It works from either hand. If it is lost, an admin can give a new one:
+
+```
+/execute as <player> run function fishpack:elder_rod/give
 ```
 
 ### Fishing contest
