@@ -38,6 +38,9 @@ scoreboard players set #50 fishpack.const 50
 scoreboard players set #100 fishpack.const 100
 scoreboard players set #1000 fishpack.const 1000
 
+# Trophy fish chance in % (admin setting, kept across reloads). Default 4.
+execute unless score #trophy_chance fishpack.const matches 0.. run scoreboard players set #trophy_chance fishpack.const 4
+
 # Migration from the marker-based chest link (no longer used)
 scoreboard objectives remove fishpack.link_id
 scoreboard objectives remove fishpack.next_id

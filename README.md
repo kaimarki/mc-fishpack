@@ -118,7 +118,7 @@ Lower tiers stay in the mix but get rarer as better ones unlock.
 
 ### Trophy fish and records
 
-Every fish you catch yourself (cod, salmon, tropical fish, pufferfish) has a **4% chance** to be a **trophy fish**: gold name, glint and its weight in the lore, plus **+20 XP**. Heavy fish are rarer than light ones. Trophy fish don't stack with normal fish (or with each other), which is why ordinary catches stay plain.
+Every fish you catch yourself (cod, salmon, tropical fish, pufferfish) has a **4% chance** (adjustable, see below) to be a **trophy fish**: gold name, glint and its weight in the lore, plus **+20 XP**. Heavy fish are rarer than light ones. Trophy fish don't stack with normal fish (or with each other), which is why ordinary catches stay plain.
 
 | Fish | Trophy weight |
 |---|---|
@@ -133,6 +133,12 @@ Records are kept per fish type:
 - **Server record:** announced to everyone, three fireworks and a sound for all players.
 
 Type `/trigger fishpack.records` (no op needed) to see your records and the server records.
+
+Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `100` makes every fish a trophy, handy for testing):
+
+```
+/scoreboard players set #trophy_chance fishpack.const 4
+```
 
 ### Achievements
 
