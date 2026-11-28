@@ -261,6 +261,6 @@ Remove all loaded Fishermen without refunds:
 - Does **not** change vanilla fisherman villager profession or trades.
 - Safe to add to an existing world.
 - Compatible with other datapacks that do not override `#minecraft:load` or `#minecraft:tick`.
-- Uses the player list (Tab) score slot (with a blank number) so Tab also opens in singleplayer. If another pack uses that slot, whichever loads last wins; restore FishPack with `/scoreboard objectives setdisplay list fishpack.level`.
+- Uses the player list (Tab) score slot (with a blank number) so Tab also opens in singleplayer. If another pack uses that slot, whichever loads last wins; restore FishPack with `/scoreboard objectives setdisplay list fishpack.tab`.
 - Puts every player on a `fishpack.lvN` team to show their level. This replaces any team the player was on, so it conflicts with other packs or plugins that use teams.
 - Bonus catches are given in addition to the vanilla catch; the vanilla fishing loot tables themselves are unchanged.
