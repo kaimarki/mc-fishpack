@@ -21,22 +21,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:fishing_rod",
-          "modifier": [
-            {
-              "type": "minecraft:enchant_with_levels",
-              "levels": 30,
-              "options": "#minecraft:on_random_loot"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "minecraft:experience_bottle",
           "modifier": [
             {

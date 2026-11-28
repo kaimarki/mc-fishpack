@@ -161,7 +161,7 @@ An admin starts a timed contest for everyone online:
 | Trophy fish | +5 on top |
 
 - Only fish you catch yourself count (not the Fisherman's).
-- At the end the top 3 are announced; players who tie share the place. Prizes go straight into the inventory (1st: diamonds, an enchanted fishing rod and XP bottles; 2nd: emeralds and diamonds; 3rd: gold and emeralds). The prizes are loot tables in `data/fishpack/loot_table/contest/`, easy to change.
+- At the end the top 3 are announced; players who tie share the place. Prizes go straight into the inventory (1st: diamonds and XP bottles; 2nd: emeralds and diamonds; 3rd: gold and emeralds). The prizes are loot tables in `data/fishpack/loot_table/contest/`, easy to change.
 - Only players online at the end are ranked.
 
 ### Fair catches
