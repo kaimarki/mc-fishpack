@@ -8,6 +8,15 @@ scoreboard objectives add fishpack.fm_level dummy
 scoreboard objectives add fishpack.const dummy
 scoreboard objectives add fishpack.tmp dummy
 scoreboard objectives add fishpack.catch_bonus dummy
+scoreboard objectives add fishpack.rec_cod dummy
+scoreboard objectives add fishpack.hold_cod dummy
+scoreboard objectives add fishpack.rec_salmon dummy
+scoreboard objectives add fishpack.hold_salmon dummy
+scoreboard objectives add fishpack.rec_tropical dummy
+scoreboard objectives add fishpack.hold_tropical dummy
+scoreboard objectives add fishpack.rec_puffer dummy
+scoreboard objectives add fishpack.hold_puffer dummy
+scoreboard objectives add fishpack.records trigger
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
 
 scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","color":"aqua"}
@@ -16,13 +25,21 @@ scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","co
 function fishpack:setup/create_teams
 execute as @a[tag=fishpack.init] run function fishpack:fishing/update_team
 
-# Tab: the team suffix already shows the level, so the score column is blank. The list slot still has to be
-# set, because in singleplayer the game only opens the Tab list when a list objective is displayed.
-scoreboard objectives modify fishpack.level numberformat blank
-scoreboard objectives setdisplay list fishpack.level
+# Tab: the team suffix already shows the level, but in singleplayer the game only opens the Tab list when a
+# list objective is displayed. Use a separate empty objective with a blank number format for that slot.
+# (A number format applies everywhere a score is shown, so it must not go on fishpack.level itself.)
+scoreboard objectives modify fishpack.level numberformat
+scoreboard objectives add fishpack.tab dummy
+scoreboard objectives modify fishpack.tab numberformat blank
+scoreboard objectives setdisplay list fishpack.tab
 
 # Maths constant: XP needed = (level+1)*50
 scoreboard players set #50 fishpack.const 50
+scoreboard players set #100 fishpack.const 100
+scoreboard players set #1000 fishpack.const 1000
+
+# Trophy fish chance in % (admin setting, kept across reloads). Default 4.
+execute unless score #trophy_chance fishpack.const matches 0.. run scoreboard players set #trophy_chance fishpack.const 4
 
 # Migration from the marker-based chest link (no longer used)
 scoreboard objectives remove fishpack.link_id

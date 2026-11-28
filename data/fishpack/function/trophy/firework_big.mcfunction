@@ -1,0 +1,4 @@
+# Three rockets for a server record
+summon minecraft:firework_rocket ~0 ~3 ~0 {LifeTime:22,Motion:[0.0,0.3,0.0],FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1b,explosions:[{shape:"large_ball",colors:[I;16766720,16777045],fade_colors:[I;16777215],has_trail:1b,has_twinkle:1b}]}}}}
+summon minecraft:firework_rocket ~2 ~3 ~1 {LifeTime:18,Motion:[0.0,0.3,0.0],FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1b,explosions:[{shape:"burst",colors:[I;5636095,16777215],fade_colors:[I;5636095],has_trail:1b,has_twinkle:1b}]}}}}
+summon minecraft:firework_rocket ~-2 ~3 ~-1 {LifeTime:26,Motion:[0.0,0.3,0.0],FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1b,explosions:[{shape:"star",colors:[I;16733695,16766720],fade_colors:[I;16777045],has_trail:1b,has_twinkle:1b}]}}}}

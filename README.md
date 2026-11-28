@@ -40,6 +40,7 @@ XP gained = 15 + current fishing level + rarity bonus
 | Pufferfish | +5 |
 | Tropical fish | +10 |
 | Treasure (enchanted book, name tag, nautilus shell, saddle, bow, enchanted fishing rod) | +15 |
+| Trophy fish (see below) | +20 |
 
 With a bonus the chat shows both parts, e.g. `+27+10 XP`.
 
@@ -114,6 +115,30 @@ Lower tiers stay in the mix but get rarer as better ones unlock.
 | 55–74 | 40% +1, 15% +2 |
 | 75–98 | 50% +1, 20% +2, 8% +3 |
 | 99 | always +2 (3 fish per catch) |
+
+### Trophy fish and records
+
+Every fish you catch yourself (cod, salmon, tropical fish, pufferfish) has a **4% chance** (adjustable, see below) to be a **trophy fish**: gold name, glint and its weight in the lore, plus **+20 XP**. Heavy fish are rarer than light ones. Trophy fish don't stack with normal fish (or with each other), which is why ordinary catches stay plain.
+
+| Fish | Trophy weight |
+|---|---|
+| Cod | 1.5 – 12.0 kg |
+| Salmon | 2.0 – 20.0 kg |
+| Tropical Fish | 0.1 – 1.5 kg |
+| Pufferfish | 0.3 – 2.5 kg |
+
+Records are kept per fish type:
+
+- **Personal record:** a message and a firework.
+- **Server record:** announced to everyone, three fireworks and a sound for all players.
+
+Type `/trigger fishpack.records` (no op needed) to see your records and the server records.
+
+Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `100` makes every fish a trophy, handy for testing):
+
+```
+/scoreboard players set #trophy_chance fishpack.const 4
+```
 
 ### Achievements
 
@@ -242,6 +267,6 @@ Remove all loaded Fishermen without refunds:
 - Does **not** change vanilla fisherman villager profession or trades.
 - Safe to add to an existing world.
 - Compatible with other datapacks that do not override `#minecraft:load` or `#minecraft:tick`.
-- Uses the player list (Tab) score slot (with a blank number) so Tab also opens in singleplayer. If another pack uses that slot, whichever loads last wins; restore FishPack with `/scoreboard objectives setdisplay list fishpack.level`.
+- Uses the player list (Tab) score slot (with a blank number) so Tab also opens in singleplayer. If another pack uses that slot, whichever loads last wins; restore FishPack with `/scoreboard objectives setdisplay list fishpack.tab`.
 - Puts every player on a `fishpack.lvN` team to show their level. This replaces any team the player was on, so it conflicts with other packs or plugins that use teams.
 - Bonus catches are given in addition to the vanilla catch; the vanilla fishing loot tables themselves are unchanged.
