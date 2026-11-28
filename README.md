@@ -143,7 +143,7 @@ Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `1
 
 ### Prospector enchantment
 
-**Prospector** (I–III) is a fishing rod enchantment that lets you dredge up raw ore, but only in an **ocean** biome where the water under the hook is at least **30 blocks deep** (kelp and seagrass count as water). In practice that means deep ocean. Elsewhere it does nothing; in a too-shallow ocean, chat tells you how deep the water is.
+**Prospector** (I–III) is a fishing rod enchantment that lets you dredge up raw ore, but only in an **ocean** biome where the water under the hook is at least **30 blocks deep** (kelp and seagrass count as water). In practice that means deep ocean. Elsewhere it gives no ore, and chat tells you why: outside an ocean that it only works in the ocean, in a too-shallow ocean how deep the water is.
 
 | Level | Chance per catch | Ore |
 |---|---|---|
