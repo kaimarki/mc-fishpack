@@ -1,6 +1,9 @@
 # Initialise any player that joined without being set up
 execute as @a[tag=!fishpack.init] run function fishpack:fishing/init_player
 
+# Fishing catches from last tick: add XP once all rarity bonuses are in
+execute as @a[tag=fishpack.caught] run function fishpack:fishing/process_catch
+
 # Every 10 ticks: level and XP on the action bar for players holding a fishing rod
 scoreboard players add #hud fishpack.tmp 1
 execute if score #hud fishpack.tmp matches 10.. run function fishpack:fishing/hud

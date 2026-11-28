@@ -1,0 +1,40 @@
+{
+  "criteria": {
+    "treasure": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:enchanted_book",
+            "minecraft:name_tag",
+            "minecraft:nautilus_shell",
+            "minecraft:saddle",
+            "minecraft:bow"
+          ]
+        }
+      }
+    },
+    "enchanted_rod": {
+      "trigger": "minecraft:fishing_rod_hooked",
+      "conditions": {
+        "item": {
+          "items": "minecraft:fishing_rod",
+          "predicates": {
+            "minecraft:enchantments": [
+              {}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "treasure",
+      "enchanted_rod"
+    ]
+  ],
+  "rewards": {
+    "function": "fishpack:fishing/bonus_rare"
+  }
+}

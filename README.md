@@ -24,14 +24,24 @@ Every fish caught gives you XP and shows a message in chat:
 
 ### Seeing your level
 
-- **Tab (player list):** everyone's fishing level is shown next to their name.
+- **Nametag and Tab:** your level is shown after your name, e.g. `BakedP0tato (26)`. The colour changes as you level up:
+  0 dark gray · 1–9 gray · 10–24 white · 25–49 yellow · 50–74 gold · 75–98 aqua · 99 **light purple, bold**.
 - **Action bar:** while you hold a fishing rod (main hand or off hand), your level and XP progress are shown above the hotbar, e.g. `Fishing Lv 26 · 76/1350 XP`.
 
 ### XP per catch
 
 ```
-XP gained = 15 + current fishing level
+XP gained = 15 + current fishing level + rarity bonus
 ```
+
+| Catch | Rarity bonus |
+|---|---|
+| Cod, salmon, junk | +0 |
+| Pufferfish | +5 |
+| Tropical fish | +10 |
+| Treasure (enchanted book, name tag, nautilus shell, saddle, bow, enchanted fishing rod) | +15 |
+
+With a bonus the chat shows both parts, e.g. `+27+10 XP`.
 
 | Fishing Level | XP per catch |
 |---|---|
@@ -77,6 +87,37 @@ Each point of luck changes the vanilla fishing weights: junk −2, treasure +2, 
 | 75 - 99 | +12 | ~28% |
 
 Luck also slightly improves other loot (e.g. chest loot), same as vanilla Luck.
+
+### Bonus catches (level 20+)
+
+From level 20 every catch has a chance to give an extra item straight into your inventory. Higher levels unlock better tiers and raise the total chance.
+
+| Unlocked at | Items | Total bonus chance |
+|---|---|---|
+| 20 | Oak logs, raw copper | 20% |
+| 30 | Coal, charcoal, clay | 25% |
+| 40 | Lapis, redstone, glowstone, nether quartz | 30% |
+| 50 | Raw iron, raw gold | 33% |
+| 60 | Emeralds, amethyst | 37% |
+| 70 | Golden apples, tridents | 38% |
+| 80 | Diamonds, shulker shells, Heart of the Sea | 40% |
+| 90 | Ancient debris, netherite scrap, wither skeleton skulls | 40% |
+| 99 | All tiers, plus a 1 in 200 chance of an **Elytra** | 40% |
+
+Lower tiers stay in the mix but get rarer as better ones unlock.
+
+**Extra fish:** from level 45 you sometimes catch more than one fish:
+
+| Level | Extra fish |
+|---|---|
+| 45–54 | 40% chance of +1 |
+| 55–74 | 40% +1, 15% +2 |
+| 75–98 | 50% +1, 20% +2, 8% +3 |
+| 99 | always +2 (3 fish per catch) |
+
+### Achievements
+
+- **Barbaric Fishing** (challenge, Adventure tab): kill a cod, salmon, tropical fish or pufferfish while holding any sword.
 
 ---
 
@@ -201,4 +242,5 @@ Remove all loaded Fishermen without refunds:
 - Does **not** change vanilla fisherman villager profession or trades.
 - Safe to add to an existing world.
 - Compatible with other datapacks that do not override `#minecraft:load` or `#minecraft:tick`.
-- Uses the player list (Tab) score slot. If another pack also uses it, whichever loads last wins; restore FishPack with `/scoreboard objectives setdisplay list fishpack.level`.
+- Puts every player on a `fishpack.lvN` team to show their level. This replaces any team the player was on, so it conflicts with other packs or plugins that use teams.
+- Bonus catches are given in addition to the vanilla catch; the vanilla fishing loot tables themselves are unchanged.
