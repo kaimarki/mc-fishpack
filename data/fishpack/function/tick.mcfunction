@@ -4,6 +4,10 @@ execute as @a[tag=!fishpack.init] run function fishpack:fishing/init_player
 # Fishing catches from last tick: add XP once all rarity bonuses are in
 execute as @a[tag=fishpack.caught] at @s run function fishpack:fishing/process_catch
 
+# Fishing contest timer, and the sidebar cleanup after it
+execute if score #active fishpack.cstate matches 1 run function fishpack:contest/tick
+execute if score #cleanup fishpack.cstate matches 1.. run function fishpack:contest/cleanup_tick
+
 # /trigger fishpack.records
 execute as @a[scores={fishpack.records=1..}] run function fishpack:trophy/show_records
 

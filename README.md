@@ -140,6 +140,34 @@ Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `1
 /scoreboard players set #trophy_chance fishpack.const 4
 ```
 
+### Fishing contest
+
+An admin starts a timed contest for everyone online:
+
+```
+/function fishpack:contest/start {minutes:5}
+/function fishpack:contest/stop
+```
+
+- A **bossbar** shows the time left; the **sidebar** shows the live leaderboard. There is a warning at 1 minute and a countdown for the last 10 seconds.
+- Points are the same at every fishing level, so beginners can win too:
+
+| Catch | Points |
+|---|---|
+| Junk | 0 |
+| Cod, salmon | 1 |
+| Pufferfish | 2 |
+| Tropical fish, treasure | 3 |
+| Trophy fish | +5 on top |
+
+- Only fish you catch yourself count (not the Fisherman's).
+- At the end the top 3 are announced; players who tie share the place. Prizes go straight into the inventory (1st: diamonds and XP bottles; 2nd: emeralds and diamonds; 3rd: gold and emeralds). The prizes are loot tables in `data/fishpack/loot_table/contest/`, easy to change.
+- Only players online at the end are ranked.
+
+### Fair catches
+
+Pulling in an item that was already lying around (for example a fish you dropped into the water) counts as a catch for the game. FishPack only gives XP, contest points and trophy rolls for **freshly caught** items, so re-catching dropped items gives nothing.
+
 ### Achievements
 
 - **Barbaric Fishing** (challenge, Adventure tab): kill a cod, salmon, tropical fish or pufferfish while holding any sword.

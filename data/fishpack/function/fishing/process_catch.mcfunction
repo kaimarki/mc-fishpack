@@ -2,10 +2,15 @@
 tag @s remove fishpack.caught
 execute unless score @s fishpack.catch_bonus matches 1.. run scoreboard players set @s fishpack.catch_bonus 0
 
-# Trophy fish: 4% of caught fish get a weight (+20 XP); personal and server records
+# Find the caught item: rejects re-caught items, sets contest points (#pts) and rolls for a trophy fish
 tag @s add fishpack.angler
-function fishpack:trophy/find_catch
+function fishpack:fishing/find_catch
 tag @s remove fishpack.angler
+execute if score #genuine fishpack.tmp matches 0 run return run function fishpack:fishing/reject_catch
+
+# Treasure is worth 3 contest points (rarity bonus 15 is only ever set by catch_rare)
+execute if score @s fishpack.catch_bonus matches 15 run scoreboard players set #pts fishpack.tmp 3
+execute if score #active fishpack.cstate matches 1 if score #pts fishpack.tmp matches 1.. run function fishpack:contest/add_points
 
 # XP gain = 15 + current level, plus the rarity bonus (pufferfish +5, tropical fish +10, treasure +15, trophy +20)
 scoreboard players set @s fishpack.catch_xp 15
