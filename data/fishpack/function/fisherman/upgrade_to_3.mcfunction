@@ -2,7 +2,7 @@
 tag @s remove fishpack.this
 scoreboard players set @s fishpack.fm_level 3
 scoreboard players set @s fishpack.fm_tick 0
-data modify entity @s CustomName set value {text:"Fisherman [Lv.3]",color:"aqua",bold:1b}
+function fishpack:fisherman/set_name
 data modify entity @s VillagerData.level set value 3
 
 tellraw @a[distance=..16] ["",{"text":"[FishPack] ","color":"aqua"},{"text":"The Fisherman levelled up to ","color":"white"},{"text":"Level 3 (MAX)","color":"gold","bold":true},{"text":"! He now catches fish every 20 s.","color":"white"}]

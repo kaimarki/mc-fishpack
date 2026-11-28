@@ -8,6 +8,9 @@ execute if data entity @s Offers.Recipes[0] run data modify entity @s Offers.Rec
 # Container broken? Leave and refund the contract.
 execute unless block ~ ~-1 ~ #fishpack:containers run return run function fishpack:fisherman/chest_lost
 
+# Was FULL and the player made room: clear the warning right away
+execute if entity @s[tag=fishpack.full] positioned ~ ~-1 ~ if function fishpack:fisherman/has_room run function fishpack:fisherman/clear_full
+
 scoreboard players add @s fishpack.fm_tick 1
 
 # Safety: if level was never initialised, default to 1
