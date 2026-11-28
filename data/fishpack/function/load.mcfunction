@@ -18,6 +18,20 @@ scoreboard objectives add fishpack.rec_puffer dummy
 scoreboard objectives add fishpack.hold_puffer dummy
 scoreboard objectives add fishpack.records trigger
 scoreboard objectives add fishpack.cstate dummy
+scoreboard objectives add fishpack.wins_1 dummy
+scoreboard objectives add fishpack.wins_2 dummy
+scoreboard objectives add fishpack.wins_3 dummy
+scoreboard objectives modify fishpack.wins_1 displayname {"text":"Contest wins (all time)","color":"gold","bold":true}
+# Display copies (0 when unset) so wins_1 only ever holds real winners, for the Hall of Fame sidebar
+scoreboard objectives add fishpack.show1 dummy
+scoreboard objectives add fishpack.show2 dummy
+scoreboard objectives add fishpack.show3 dummy
+scoreboard objectives add fishpack.rank dummy
+scoreboard objectives add fishpack.top trigger
+# Remove 0 entries an earlier version created, so the Hall of Fame only lists real winners
+scoreboard players reset @a[scores={fishpack.wins_1=0}] fishpack.wins_1
+scoreboard players reset @a[scores={fishpack.wins_2=0}] fishpack.wins_2
+scoreboard players reset @a[scores={fishpack.wins_3=0}] fishpack.wins_3
 scoreboard objectives add fishpack.contest dummy {"text":"Fishing Contest","color":"gold","bold":true}
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
 

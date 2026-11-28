@@ -1,0 +1,2 @@
+# Runs AS the player whose row it is; prints to the viewer
+$tellraw @a[tag=fishpack.viewer] ["",{"text":"  "},{"selector":"@s"},{"text":":  ","color":"gray"},{"text":"Cod ","color":"white"},{"text":"$(cod)","color":"yellow"},{"text":" · ","color":"dark_gray"},{"text":"Salmon ","color":"white"},{"text":"$(salmon)","color":"yellow"},{"text":" · ","color":"dark_gray"},{"text":"Tropical ","color":"white"},{"text":"$(tropical)","color":"yellow"},{"text":" · ","color":"dark_gray"},{"text":"Puffer ","color":"white"},{"text":"$(puffer)","color":"yellow"}]
