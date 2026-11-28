@@ -16,9 +16,10 @@ scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","co
 function fishpack:setup/create_teams
 execute as @a[tag=fishpack.init] run function fishpack:fishing/update_team
 
-# Tab used to show a separate score column; the team suffix replaces it. Clear it once.
-execute unless score #tab_cleared fishpack.const matches 1 run scoreboard objectives setdisplay list
-scoreboard players set #tab_cleared fishpack.const 1
+# Tab: the team suffix already shows the level, so the score column is blank. The list slot still has to be
+# set, because in singleplayer the game only opens the Tab list when a list objective is displayed.
+scoreboard objectives modify fishpack.level numberformat blank
+scoreboard objectives setdisplay list fishpack.level
 
 # Maths constant: XP needed = (level+1)*50
 scoreboard players set #50 fishpack.const 50
