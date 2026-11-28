@@ -40,6 +40,7 @@ XP gained = 15 + current fishing level + rarity bonus
 | Pufferfish | +5 |
 | Tropical fish | +10 |
 | Treasure (enchanted book, name tag, nautilus shell, saddle, bow, enchanted fishing rod) | +15 |
+| Trophy fish (see below) | +20 |
 
 With a bonus the chat shows both parts, e.g. `+27+10 XP`.
 
@@ -114,6 +115,24 @@ Lower tiers stay in the mix but get rarer as better ones unlock.
 | 55–74 | 40% +1, 15% +2 |
 | 75–98 | 50% +1, 20% +2, 8% +3 |
 | 99 | always +2 (3 fish per catch) |
+
+### Trophy fish and records
+
+Every fish you catch yourself (cod, salmon, tropical fish, pufferfish) has a **4% chance** to be a **trophy fish**: gold name, glint and its weight in the lore, plus **+20 XP**. Heavy fish are rarer than light ones. Trophy fish don't stack with normal fish (or with each other), which is why ordinary catches stay plain.
+
+| Fish | Trophy weight |
+|---|---|
+| Cod | 1.5 – 12.0 kg |
+| Salmon | 2.0 – 20.0 kg |
+| Tropical Fish | 0.1 – 1.5 kg |
+| Pufferfish | 0.3 – 2.5 kg |
+
+Records are kept per fish type:
+
+- **Personal record:** a message and a firework.
+- **Server record:** announced to everyone, three fireworks and a sound for all players.
+
+Type `/trigger fishpack.records` (no op needed) to see your records and the server records.
 
 ### Achievements
 

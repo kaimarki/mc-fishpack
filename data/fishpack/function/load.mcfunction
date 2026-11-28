@@ -8,6 +8,15 @@ scoreboard objectives add fishpack.fm_level dummy
 scoreboard objectives add fishpack.const dummy
 scoreboard objectives add fishpack.tmp dummy
 scoreboard objectives add fishpack.catch_bonus dummy
+scoreboard objectives add fishpack.rec_cod dummy
+scoreboard objectives add fishpack.hold_cod dummy
+scoreboard objectives add fishpack.rec_salmon dummy
+scoreboard objectives add fishpack.hold_salmon dummy
+scoreboard objectives add fishpack.rec_tropical dummy
+scoreboard objectives add fishpack.hold_tropical dummy
+scoreboard objectives add fishpack.rec_puffer dummy
+scoreboard objectives add fishpack.hold_puffer dummy
+scoreboard objectives add fishpack.records trigger
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
 
 scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","color":"aqua"}
@@ -23,6 +32,8 @@ scoreboard objectives setdisplay list fishpack.level
 
 # Maths constant: XP needed = (level+1)*50
 scoreboard players set #50 fishpack.const 50
+scoreboard players set #100 fishpack.const 100
+scoreboard players set #1000 fishpack.const 1000
 
 # Migration from the marker-based chest link (no longer used)
 scoreboard objectives remove fishpack.link_id

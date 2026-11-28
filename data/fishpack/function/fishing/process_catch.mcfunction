@@ -2,7 +2,12 @@
 tag @s remove fishpack.caught
 execute unless score @s fishpack.catch_bonus matches 1.. run scoreboard players set @s fishpack.catch_bonus 0
 
-# XP gain = 15 + current level, plus the rarity bonus (pufferfish +5, tropical fish +10, treasure +15)
+# Trophy fish: 4% of caught fish get a weight (+20 XP); personal and server records
+tag @s add fishpack.angler
+function fishpack:trophy/find_catch
+tag @s remove fishpack.angler
+
+# XP gain = 15 + current level, plus the rarity bonus (pufferfish +5, tropical fish +10, treasure +15, trophy +20)
 scoreboard players set @s fishpack.catch_xp 15
 scoreboard players operation @s fishpack.catch_xp += @s fishpack.level
 scoreboard players operation @s fishpack.xp += @s fishpack.catch_xp
