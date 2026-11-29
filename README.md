@@ -82,11 +82,12 @@ Each point of luck changes the vanilla fishing weights: junk −2, treasure +2, 
 | Fishing Level | Luck | Treasure Chance (open water) |
 |---|---|---|
 | 0 | 0 | ~5% (vanilla) |
-| 1 - 9 | +1 | ~7% |
-| 10 - 24 | +3 | ~11% |
-| 25 - 49 | +5 | ~16%, no junk |
-| 50 - 74 | +8 | ~21% |
-| 75 - 99 | +12 | ~28% |
+| 1 - 24 | +1 | ~7% (~13% with Luck of the Sea III) |
+| 25 - 49 | +2 | ~9% (~16%) |
+| 50 - 74 | +3 | ~11% (~18%) |
+| 75 - 99 | +4 | ~13.5% (~20%) |
+
+Luck of the Sea adds up to +3 luck on top (the Elder Rod has it). Treasure is a book, fishing rod, bow, name tag, saddle or nautilus shell, all equally likely.
 
 Luck also slightly improves other loot (e.g. chest loot), same as vanilla Luck.
 
