@@ -298,8 +298,10 @@ When you hire him, chat tells you what the spot is good for, and warns you if th
 | Fisherman Level | Catch interval | Items deposited into chest |
 |---|---|---|
 | 1 | Every 60 seconds | Random basic fish (cod, salmon, tropical fish) |
-| 2 | Every 40 seconds | More fish + 20% chance of a treasure item |
-| 3 | Every 20 seconds | Generous fish + ~27% chance of treasure per catch |
+| 2 | Every 40 seconds | More fish |
+| 3 | Every 20 seconds | Generous fish + a small (~4%) chance of treasure |
+
+His treasure is a name tag, saddle or nautilus shell, or rarely a lightly enchanted book, bow or fishing rod (enchanting table enchantments only, so never Mending or Prospector).
 
 Fish go **directly into the linked chest**. When every slot is taken he keeps topping up stacks that are not full yet (fish that don't fit are thrown back). When nothing fits at all, his name shows **FULL** in red; it clears as soon as there is room again.
 
