@@ -50,6 +50,12 @@ scoreboard players add @a[tag=fishpack.place3] fishpack.wins_3 1
 execute as @a[tag=fishpack.place1] run tellraw @s ["",{"text":"  You won! Your prize and trophy are in your inventory. Contest wins: ","color":"gold"},{"score":{"name":"@s","objective":"fishpack.wins_1"},"color":"yellow","bold":true}]
 execute as @a[tag=fishpack.place2] run tellraw @s ["",{"text":"  2nd place! Your prize is in your inventory. Times 2nd: ","color":"white"},{"score":{"name":"@s","objective":"fishpack.wins_2"},"color":"white","bold":true}]
 execute as @a[tag=fishpack.place3] run tellraw @s ["",{"text":"  3rd place! Your prize is in your inventory. Times 3rd: ","color":"#cd7f32"},{"score":{"name":"@s","objective":"fishpack.wins_3"},"color":"#cd7f32","bold":true}]
+# Fishing XP: 500 / 300 / 200 for the top 3, 100 for everyone else who scored
+execute as @a[tag=fishpack.place1] run function fishpack:contest/give_xp {xp:500}
+execute as @a[tag=fishpack.place2] run function fishpack:contest/give_xp {xp:300}
+execute as @a[tag=fishpack.place3] run function fishpack:contest/give_xp {xp:200}
+execute as @a[scores={fishpack.contest=1..},tag=!fishpack.place1,tag=!fishpack.place2,tag=!fishpack.place3] run function fishpack:contest/give_xp {xp:100}
+
 tag @a remove fishpack.place1
 tag @a remove fishpack.place2
 tag @a remove fishpack.place3
