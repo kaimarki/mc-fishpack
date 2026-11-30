@@ -15,6 +15,7 @@ execute as @a[scores={fishpack.top=1..}] run function fishpack:top/show
 
 # Every 10 ticks: level and XP on the action bar for players holding a fishing rod
 scoreboard players add #hud fishpack.tmp 1
+execute if score #hud fishpack.tmp matches 10.. run function fishpack:contest/trophy_frames
 execute if score #hud fishpack.tmp matches 10.. run function fishpack:fishing/hud
 
 # Re-apply the Luck modifier whenever a rod is cast/reeled (covers respawn, admin level edits)
