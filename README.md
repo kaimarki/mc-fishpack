@@ -197,7 +197,7 @@ An admin starts a timed contest for everyone online:
 - Only players online at the end are ranked.
 - After the results, the sidebar shows the round's points for 15 seconds and then the **Hall of Fame** (all-time contest wins, offline players included) for 15 seconds. Admins can show the Hall of Fame any time with `/function fishpack:contest/hall_of_fame`.
 - `/trigger fishpack.top` (no op needed) shows a ranking of the players online: contest wins (ties go to more 2nd, then 3rd places) and everyone's biggest trophy fish. Commands can only see online players, so offline players are only in the Hall of Fame.
-- The winner also gets a **Fishing Contest Trophy**, a 3D gold cup engraved with the contest number and their name. Put it in an item frame (it stands upright on floor frames too) or on a shelf, or wear it on your head (right-click). It needs the resource pack to show the cup.
+- The winner also gets a **Fishing Contest Trophy**, a 3D gold cup engraved with the contest number and their name. Put it in an item frame (it stands upright on floor frames too, and looking at the frame shows the contest number and winner) or on a shelf, or wear it on your head (right-click). It needs the resource pack to show the cup.
 - Every player's 1st, 2nd and 3rd places are counted permanently (`fishpack.wins_1`, `fishpack.wins_2`, `fishpack.wins_3`) and shown in `/trigger fishpack.records`.
 
 ### Fair catches
