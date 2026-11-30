@@ -1,0 +1,90 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "fishpack:fishing_trophy",
+                "minecraft:max_stack_size": 1,
+                "minecraft:rarity": "epic",
+                "minecraft:equippable": {
+                  "slot": "head",
+                  "swappable": true
+                },
+                "minecraft:custom_data": {
+                  "fishpack_trophy": true
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_name",
+              "target": "item_name",
+              "name": {
+                "text": "Fishing Contest Trophy",
+                "color": "gold",
+                "bold": true
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "mode": "replace_all",
+              "entity": "this",
+              "lore": [
+                [
+                  "",
+                  {
+                    "text": "Fishing Contest #",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "score": {
+                      "name": "#contests",
+                      "objective": "fishpack.cstate"
+                    },
+                    "color": "yellow",
+                    "italic": false
+                  }
+                ],
+                [
+                  "",
+                  {
+                    "text": "Champion: ",
+                    "color": "gray",
+                    "italic": false
+                  },
+                  {
+                    "selector": "@s",
+                    "color": "gold",
+                    "italic": false
+                  }
+                ],
+                {
+                  "text": "",
+                  "italic": false
+                },
+                {
+                  "text": "Show it off in an item frame or on a shelf,",
+                  "color": "dark_gray",
+                  "italic": true
+                },
+                {
+                  "text": "or wear it on your head.",
+                  "color": "dark_gray",
+                  "italic": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

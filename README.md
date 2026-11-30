@@ -9,7 +9,7 @@ A Minecraft Java Edition datapack that adds a fishing XP system and an automated
 1. Copy the `fishpack` folder into your world's `datapacks/` directory.
 2. Run `/reload` in-game (or start the server).
 3. A confirmation message appears in chat when the pack is active.
-4. For the Elder Rod texture, copy the `resourcepack` folder into `.minecraft/resourcepacks/` (rename it, for example `FishPack Resources`) and turn it on in Options > Resource Packs. On a server, zip its contents and set it as the server resource pack in `server.properties` so players get it automatically. Without it the Elder Rod still works but shows the missing-texture model.
+4. For the Elder Rod texture and the 3D contest trophy, copy the `resourcepack` folder into `.minecraft/resourcepacks/` (rename it, for example `FishPack Resources`) and turn it on in Options > Resource Packs. On a server, zip its contents and set it as the server resource pack in `server.properties` so players get it automatically. Without it the Elder Rod still works but shows the missing-texture model.
 
 **Requires:** Minecraft Java 26.3+ (data pack format `121`). Loot functions use the `"type"` key introduced in 26.x, so the pack no longer loads on 1.21.x.
 
@@ -193,10 +193,20 @@ An admin starts a timed contest for everyone online:
 | Trophy fish | +5 on top |
 
 - Only fish you catch yourself count (not the Fisherman's).
-- At the end the top 3 are announced; players who tie share the place. Prizes go straight into the inventory (1st: diamonds and XP bottles; 2nd: emeralds and diamonds; 3rd: gold and emeralds). The prizes are loot tables in `data/fishpack/loot_table/contest/`, easy to change.
+- At the end the top 3 are announced; players who tie share the place. Prizes go straight into the inventory:
+
+  | Place | Prize |
+  |---|---|
+  | 1st | 5 diamonds, 8 bottles o' enchanting, the Fishing Contest Trophy, **+500 fishing XP** |
+  | 2nd | 5 emeralds, 2 diamonds, **+300 fishing XP** |
+  | 3rd | 8 gold ingots, 3 emeralds, **+200 fishing XP** |
+  | Everyone else with at least 1 point | **+100 fishing XP** |
+
+  The prizes are loot tables in `data/fishpack/loot_table/contest/`, easy to change.
 - Only players online at the end are ranked.
 - After the results, the sidebar shows the round's points for 15 seconds and then the **Hall of Fame** (all-time contest wins, offline players included) for 15 seconds. Admins can show the Hall of Fame any time with `/function fishpack:contest/hall_of_fame`.
 - `/trigger fishpack.top` (no op needed) shows a ranking of the players online: contest wins (ties go to more 2nd, then 3rd places) and everyone's biggest trophy fish. Commands can only see online players, so offline players are only in the Hall of Fame.
+- The winner also gets a **Fishing Contest Trophy**, a 3D gold cup engraved with the contest number and their name. Put it in an item frame (it stands upright on floor frames too, with the contest number and winner shown above it) or on a shelf, or wear it on your head (right-click). It needs the resource pack to show the cup.
 - Every player's 1st, 2nd and 3rd places are counted permanently (`fishpack.wins_1`, `fishpack.wins_2`, `fishpack.wins_3`) and shown in `/trigger fishpack.records`.
 
 ### Fair catches

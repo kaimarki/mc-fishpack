@@ -1,0 +1,22 @@
+{
+  "parent": "fishpack:item/fishing_trophy",
+  "display": {
+    "fixed": {
+      "rotation": [
+        -90,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -12.0
+      ],
+      "scale": [
+        1.5,
+        1.5,
+        1.5
+      ]
+    }
+  }
+}

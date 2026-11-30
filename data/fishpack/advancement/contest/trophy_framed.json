@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "framed": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "minecraft:paper",
+          "predicates": {
+            "minecraft:custom_data": {
+              "fishpack_trophy": true
+            }
+          }
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "#fishpack:item_frames"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "fishpack:contest/on_trophy_framed"
+  }
+}
