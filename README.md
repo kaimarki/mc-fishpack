@@ -144,16 +144,16 @@ Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `1
 
 ### Nether lava fishing (level 50+)
 
-From **Fishing Level 50** you can fish in **lava in the Nether** with a **Dragon Rod** (see Crafting Recipes) or the **Elder Rod**. Cast into a lava lake: the bobber floats on the lava, flames close in when a fish comes near, and the lava pops and the bobber dips when one bites. Reel in within 1.5 seconds to land it. The fish goes straight into your inventory.
+From **Fishing Level 50** you can fish in **lava in the Nether** with a **Dragon Rod** (see Crafting Recipes) or the **Elder Rod**. Cast into a lava lake: the bobber floats on the lava, flames close in when a fish comes near, and the lava pops and the bobber dips when one bites. Reel in within 1.5 seconds to land it. The fish goes straight into your inventory. Lava catches give the normal XP (15 + your level) with no rarity bonus.
 
 Lure shortens the wait (3 seconds per level). A normal rod, a too-low level or lava outside the Nether tells you why it does not work. The Fisherman villager never catches lava fish.
 
-| Fish | Chance | XP bonus | Contest points | Eating |
-|---|---|---|---|---|
-| Magma Cod | 55% | +10 | 1 | 5 food, Fire Resistance 15s |
-| Blaze Salmon | 37% | +15 | 2 | 6 food, Fire Resistance 30s |
-| Rocktail | 8% (16% with the Elder Rod) | +30 | 4 | 8 food, Fire Resistance 60s + Regeneration |
-| Claret Crab | only with Crabber | +25 | 3 | 6 food, Fire Resistance 45s |
+| Fish | Chance | Contest points | Eating |
+|---|---|---|---|
+| Magma Cod | 55% | 1 | 5 food, Fire Resistance 15s |
+| Blaze Salmon | 37% | 2 | 6 food, Fire Resistance 30s |
+| Rocktail | 8% (16% with the Elder Rod) | 4 | 8 food, Fire Resistance 60s + Regeneration |
+| Claret Crab | only with Crabber | 3 | 6 food, Fire Resistance 45s |
 
 Lava fish can't be cooked, don't burn in lava, and can be eaten even when you are full.
 

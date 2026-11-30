@@ -1,6 +1,6 @@
-# Runs AS + AT a player: give the lava fish, its XP bonus and contest points
+# Runs AS + AT a player: give the lava fish and its contest points
 $loot give @s loot fishpack:lava/$(id)
-$scoreboard players set @s fishpack.catch_bonus $(bonus)
+scoreboard players set @s fishpack.catch_bonus 0
 $tellraw @s ["",{"text":"[FishPack] ","color":"aqua"},{"text":"Lava catch: ","color":"gold"},{"text":"$(name)","color":"$(color)","bold":true}]
 particle minecraft:flame ~ ~1 ~ 0.3 0.4 0.3 0.03 10
 playsound minecraft:item.firecharge.use player @s ~ ~ ~ 0.4 1.6
