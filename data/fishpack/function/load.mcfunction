@@ -76,3 +76,6 @@ advancement revoke @a only fishpack:fishing/catch_rare
 tag @a remove fishpack.caught
 
 tellraw @a ["",{"text":"[FishPack] ","color":"aqua","bold":true},{"text":"Fishing Level System active! Drop a Fisherman's Contract on a chest to hire a Fisherman.","color":"white"}]
+
+# Trophies already in loaded item frames: match the frame's direction once
+execute as @e[type=#fishpack:item_frames] if items entity @s contents *[minecraft:custom_data~{fishpack_trophy:1b}] run function fishpack:contest/trophy_frame
