@@ -1,9 +1,9 @@
 # Runs AS an item frame holding a trophy. Facing: 0 = ceiling, 1 = floor, 2-5 = wall
 # Engraving (contest number, winner) on two lines above the cup. Drop the one-line custom name earlier versions set.
 execute if data entity @s Item.components."minecraft:custom_name"{text:""} run data remove entity @s Item.components."minecraft:custom_name"
-execute if entity @s[nbt={Facing:1b}] at @s positioned ~ ~0.85 ~ unless entity @e[type=minecraft:text_display,tag=fishpack.trophy_label,distance=..0.3] run function fishpack:contest/trophy_label
-execute if entity @s[nbt={Facing:0b}] at @s positioned ~ ~-0.85 ~ unless entity @e[type=minecraft:text_display,tag=fishpack.trophy_label,distance=..0.3] run function fishpack:contest/trophy_label
-execute unless entity @s[nbt={Facing:0b}] unless entity @s[nbt={Facing:1b}] at @s positioned ^ ^0.55 ^0.25 unless entity @e[type=minecraft:text_display,tag=fishpack.trophy_label,distance=..0.3] run function fishpack:contest/trophy_label
+execute if entity @s[nbt={Facing:1b}] at @s positioned ~ ~1.75 ~ unless entity @e[type=minecraft:text_display,tag=fishpack.trophy_label,distance=..0.3] run function fishpack:contest/trophy_label {kind:"floor"}
+execute if entity @s[nbt={Facing:0b}] at @s positioned ~ ~-1.75 ~ unless entity @e[type=minecraft:text_display,tag=fishpack.trophy_label,distance=..0.3] run function fishpack:contest/trophy_label {kind:"ceiling"}
+execute unless entity @s[nbt={Facing:0b}] unless entity @s[nbt={Facing:1b}] at @s positioned ^ ^0.95 ^0.25 unless entity @e[type=minecraft:text_display,tag=fishpack.trophy_label,distance=..0.3] run function fishpack:contest/trophy_label {kind:"wall"}
 execute if entity @s[nbt={Facing:1b}] unless items entity @s contents *[minecraft:item_model="fishpack:fishing_trophy_floor"] run return run item modify entity @s contents {"type":"minecraft:set_components","components":{"minecraft:item_model":"fishpack:fishing_trophy_floor"}}
 execute if entity @s[nbt={Facing:0b}] unless items entity @s contents *[minecraft:item_model="fishpack:fishing_trophy_ceiling"] run return run item modify entity @s contents {"type":"minecraft:set_components","components":{"minecraft:item_model":"fishpack:fishing_trophy_ceiling"}}
 execute unless entity @s[nbt={Facing:0b}] unless entity @s[nbt={Facing:1b}] unless items entity @s contents *[minecraft:item_model="fishpack:fishing_trophy"] run item modify entity @s contents {"type":"minecraft:set_components","components":{"minecraft:item_model":"fishpack:fishing_trophy"}}
