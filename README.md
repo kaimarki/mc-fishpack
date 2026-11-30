@@ -142,6 +142,23 @@ Admins can change the trophy chance (in %, default 4; `0` turns trophies off, `1
 /scoreboard players set #trophy_chance fishpack.const 4
 ```
 
+### Nether lava fishing (level 50+)
+
+From **Fishing Level 50** you can fish in **lava in the Nether** with a **Dragon Rod** (see Crafting Recipes) or the **Elder Rod**. Cast into a lava lake: the bobber floats on the lava, flames close in when a fish comes near, and the lava pops and the bobber dips when one bites. Reel in within 1.5 seconds to land it. The fish goes straight into your inventory.
+
+Lure shortens the wait (3 seconds per level). A normal rod, a too-low level or lava outside the Nether tells you why it does not work. The Fisherman villager never catches lava fish.
+
+| Fish | Chance | XP bonus | Contest points | Eating |
+|---|---|---|---|---|
+| Magma Cod | 55% | +10 | 1 | 5 food, Fire Resistance 15s |
+| Blaze Salmon | 37% | +15 | 2 | 6 food, Fire Resistance 30s |
+| Rocktail | 8% (16% with the Elder Rod) | +30 | 4 | 8 food, Fire Resistance 60s + Regeneration |
+| Claret Crab | only with Crabber | +25 | 3 | 6 food, Fire Resistance 45s |
+
+Lava fish can't be cooked, don't burn in lava, and can be eaten even when you are full.
+
+**Crabber** (I–III) is a fishing rod enchantment: without it you never catch a Claret Crab; with it each lava catch has a 15/25/35% chance to be a crab. Like Prospector it is a treasure enchantment (loot chests and fishing treasure books, put on with an anvil).
+
 ### Prospector enchantment
 
 **Prospector** (I–III) is a fishing rod enchantment that lets you dredge up raw ore, but only in an **ocean** biome where the water under the hook is at least **30 blocks deep** (kelp and seagrass count as water). In practice that means deep ocean. Elsewhere it gives no ore, and chat tells you why: outside an ocean that it only works in the ocean, in a too-shallow ocean how deep the water is.
@@ -170,6 +187,7 @@ It works from either hand. If it is lost, an admin can give a new one:
 
 ```
 /execute as <player> run function fishpack:elder_rod/give
+/execute as <player> run function fishpack:dragon_rod/give
 ```
 
 ### Fishing contest
@@ -220,6 +238,10 @@ Pulling in an item that was already lying around (for example a fish you dropped
 ---
 
 ## Crafting Recipes
+
+### Dragon Rod
+
+Shapeless: **Fishing Rod + Netherite Scrap + 2 Blaze Rods + 2 Magma Cream**. A red rod that fishes in Nether lava (Fishing Level 50+), doesn't burn, and lasts 4x longer than a normal rod. It also works as a normal rod in water. The rod's enchantments are not carried over.
 
 ### Fisherman's Contract
 

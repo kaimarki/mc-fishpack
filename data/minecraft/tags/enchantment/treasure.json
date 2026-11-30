@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "fishpack:prospector"
+    "fishpack:prospector",
+    "fishpack:crabber"
   ]
 }

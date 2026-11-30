@@ -18,6 +18,10 @@ scoreboard players add #hud fishpack.tmp 1
 execute if score #hud fishpack.tmp matches 10.. if entity @e[type=minecraft:text_display,tag=fishpack.trophy_label,limit=1] run function fishpack:contest/trophy_labels
 execute if score #hud fishpack.tmp matches 10.. run function fishpack:fishing/hud
 
+# Nether lava fishing (before on_rod_use resets the reel-in counter)
+execute as @e[type=minecraft:fishing_bobber,tag=!fishpack.lava_no] at @s if block ~ ~ ~ minecraft:lava run function fishpack:lava/bobber
+execute as @a[tag=fishpack.lava_bite] at @s run function fishpack:lava/bite_player
+
 # Re-apply the Luck modifier whenever a rod is cast/reeled (covers respawn, admin level edits)
 execute as @a[scores={fishpack.rod_use=1..}] run function fishpack:fishing/on_rod_use
 

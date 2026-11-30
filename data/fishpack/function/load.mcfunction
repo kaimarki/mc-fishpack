@@ -36,6 +36,10 @@ scoreboard players reset @a[scores={fishpack.wins_2=0}] fishpack.wins_2
 scoreboard players reset @a[scores={fishpack.wins_3=0}] fishpack.wins_3
 scoreboard objectives add fishpack.contest dummy {"text":"Fishing Contest","color":"gold","bold":true}
 scoreboard objectives add fishpack.rod_use minecraft.used:minecraft.fishing_rod
+# Lava fishing: bobber wait timer and Lure level, player's reel-in window after a bite
+scoreboard objectives add fishpack.lava_t dummy
+scoreboard objectives add fishpack.lava_l dummy
+scoreboard objectives add fishpack.lava_w dummy
 
 scoreboard objectives modify fishpack.level displayname {"text":"Fishing Lv","color":"aqua"}
 

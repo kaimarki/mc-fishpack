@@ -12,6 +12,7 @@ execute if score @s fishpack.level matches 30 run tellraw @s ["",{"text":"  New 
 execute if score @s fishpack.level matches 40 run tellraw @s ["",{"text":"  New catch unlocked: ","color":"yellow"},{"text":"Lapis, Redstone, Glowstone, Nether Quartz","color":"white","italic":true}]
 execute if score @s fishpack.level matches 45 run tellraw @s ["",{"text":"  New skill: ","color":"aqua"},{"text":"Sometimes catch 2 fish at once","color":"white","italic":true}]
 execute if score @s fishpack.level matches 50 run tellraw @s ["",{"text":"  Name colour: ","color":"white"},{"selector":"@s","color":"gold"},{"text":" (50)","color":"gold"}]
+execute if score @s fishpack.level matches 50 run tellraw @s ["",{"text":"  Lava fishing unlocked: ","color":"red"},{"text":"craft a Dragon Rod and fish in Nether lava","color":"white","italic":true}]
 execute if score @s fishpack.level matches 50 run tellraw @s ["",{"text":"  New catch unlocked: ","color":"yellow"},{"text":"Raw Iron, Raw Gold","color":"white","italic":true}]
 execute if score @s fishpack.level matches 55 run tellraw @s ["",{"text":"  New skill: ","color":"aqua"},{"text":"Sometimes catch 3 fish at once","color":"white","italic":true}]
 execute if score @s fishpack.level matches 60 run tellraw @s ["",{"text":"  Rare catch unlocked: ","color":"light_purple"},{"text":"Prospector enchanted book","color":"white","italic":true}]
